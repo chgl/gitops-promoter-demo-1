@@ -1,7 +1,7 @@
 {
   "repoURL": "https://github.com/chgl/gitops-promoter-demo-1",
-  "drySha": "f2c7fa3c664806edb24bbabc8e26c09cc9903c3b",
+  "drySha": "3fcacb899e0195667931119677093fd5ced6016c",
   "author": "chgl <chgl@users.noreply.github.com>",
-  "date": "2026-12-01T19:50:48Z",
-  "subject": "staging only test"
+  "date": "2026-12-01T19:55:06Z",
+  "subject": "2"
 }

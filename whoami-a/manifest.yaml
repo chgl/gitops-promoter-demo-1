@@ -68,7 +68,7 @@ spec:
             - name: WHOAMI_PORT_NUMBER
               value: "80"
             - name: WHOAMI_NAME
-              value: repo1-whoami-a-staging-test
+              value: repo1-whoami-a-staging-test22
           image: docker.io/traefik/whoami:v1.12.0
           imagePullPolicy: IfNotPresent
           livenessProbe:
