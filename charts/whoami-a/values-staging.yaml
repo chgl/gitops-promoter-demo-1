@@ -2,4 +2,4 @@ whoami:
   replicaCount: 1
   extraEnvVars:
     - name: WHOAMI_NAME
-      value: "repo1-whoami-a-staging-test"
+      value: "repo1-whoami-a-staging-test22"
