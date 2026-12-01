@@ -1,8 +1,7 @@
 {
   "repoURL": "https://github.com/chgl/gitops-promoter-demo-1",
-  "drySha": "9a5ad7c65dfcb59cc4305504ce57396e07170e93",
+  "drySha": "f2c7fa3c664806edb24bbabc8e26c09cc9903c3b",
   "author": "chgl <chgl@users.noreply.github.com>",
-  "date": "2026-12-01T19:20:19Z",
-  "subject": "Add whoami-a and whoami-b charts",
-  "body": "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\n"
+  "date": "2026-12-01T19:50:48Z",
+  "subject": "staging only test"
 }
