@@ -1,0 +1,11 @@
+whoami:
+  replicaCount: 2
+  extraEnvVars:
+    - name: WHOAMI_NAME
+      value: "repo1-whoami-b-production"
+  resources:
+    limits:
+      memory: 64Mi
+    requests:
+      cpu: 10m
+      memory: 32Mi

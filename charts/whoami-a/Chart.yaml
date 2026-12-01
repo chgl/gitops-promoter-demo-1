@@ -1,0 +1,9 @@
+apiVersion: v2
+name: whoami-a
+description: whoami-a wrapper chart (repo 1)
+type: application
+version: 0.1.0
+dependencies:
+  - name: whoami
+    version: 6.1.0
+    repository: https://cowboysysop.github.io/charts/

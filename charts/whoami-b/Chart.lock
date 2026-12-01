@@ -1,0 +1,6 @@
+dependencies:
+- name: whoami
+  repository: https://cowboysysop.github.io/charts/
+  version: 6.1.0
+digest: sha256:c9fab7da4ea14bcde7eb1a85b661c003473d8ad6172418a70530060c8e0c8929
+generated: "2026-12-01T20:20:18.233050684+01:00"
