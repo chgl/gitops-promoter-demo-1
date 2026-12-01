@@ -1,0 +1,7 @@
+{
+  "repoURL": "https://github.com/chgl/gitops-promoter-demo-1",
+  "drySha": "9a5ad7c65dfcb59cc4305504ce57396e07170e93",
+  "commands": [
+    "helm template whoami-b . --namespace repo1-whoami-b --values ./charts/whoami-b/values.yaml --values ./charts/whoami-b/values-staging.yaml --include-crds"
+  ]
+}
