@@ -1,0 +1,168 @@
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  labels:
+    app.kubernetes.io/component: whoami
+    app.kubernetes.io/instance: whoami-a
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: whoami
+    app.kubernetes.io/version: 1.11.0
+    helm.sh/chart: whoami-6.1.0
+  name: whoami-a
+  namespace: repo1-whoami-a
+---
+apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    app.kubernetes.io/component: whoami
+    app.kubernetes.io/instance: whoami-a
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: whoami
+    app.kubernetes.io/version: 1.11.0
+    helm.sh/chart: whoami-6.1.0
+  name: whoami-a
+  namespace: repo1-whoami-a
+spec:
+  ports:
+    - name: http
+      port: 80
+      protocol: TCP
+      targetPort: http
+  selector:
+    app.kubernetes.io/component: whoami
+    app.kubernetes.io/instance: whoami-a
+    app.kubernetes.io/name: whoami
+  sessionAffinity: None
+  type: ClusterIP
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app.kubernetes.io/component: whoami
+    app.kubernetes.io/instance: whoami-a
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: whoami
+    app.kubernetes.io/version: 1.11.0
+    helm.sh/chart: whoami-6.1.0
+  name: whoami-a
+  namespace: repo1-whoami-a
+spec:
+  replicas: 1
+  revisionHistoryLimit: 10
+  selector:
+    matchLabels:
+      app.kubernetes.io/component: whoami
+      app.kubernetes.io/instance: whoami-a
+      app.kubernetes.io/name: whoami
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/component: whoami
+        app.kubernetes.io/instance: whoami-a
+        app.kubernetes.io/name: whoami
+    spec:
+      containers:
+        - env:
+            - name: WHOAMI_PORT_NUMBER
+              value: "80"
+            - name: WHOAMI_NAME
+              value: repo1-whoami-a-staging
+          image: docker.io/traefik/whoami:v1.12.0
+          imagePullPolicy: IfNotPresent
+          livenessProbe:
+            failureThreshold: 3
+            httpGet:
+              path: /health
+              port: http
+            initialDelaySeconds: 0
+            periodSeconds: 10
+            successThreshold: 1
+            timeoutSeconds: 1
+          name: whoami
+          ports:
+            - containerPort: 80
+              name: http
+              protocol: TCP
+          readinessProbe:
+            failureThreshold: 3
+            httpGet:
+              path: /health
+              port: http
+            initialDelaySeconds: 0
+            periodSeconds: 10
+            successThreshold: 1
+            timeoutSeconds: 1
+          resources: {}
+          securityContext:
+            allowPrivilegeEscalation: true
+            capabilities:
+              drop: []
+            readOnlyRootFilesystem: true
+            runAsGroup: 0
+            runAsNonRoot: false
+            runAsUser: 0
+          volumeMounts: null
+      enableServiceLinks: false
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
+      serviceAccountName: whoami-a
+      volumes: null
+---
+apiVersion: v1
+data:
+  test_all.py: |
+    import requests
+
+
+    def test_service_connection():
+        url = "http://whoami-a:80/"
+
+        response = requests.get(url)
+
+        assert response.status_code == 200
+kind: ConfigMap
+metadata:
+  annotations:
+    helm.sh/hook: test
+  labels:
+    app.kubernetes.io/component: tests
+    app.kubernetes.io/instance: whoami-a
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: whoami
+    app.kubernetes.io/version: 1.11.0
+    helm.sh/chart: whoami-6.1.0
+  name: whoami-a-tests
+  namespace: repo1-whoami-a
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  annotations:
+    helm.sh/hook: test
+  labels:
+    app.kubernetes.io/component: tests
+    app.kubernetes.io/instance: whoami-a
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: whoami
+    app.kubernetes.io/version: 1.11.0
+    helm.sh/chart: whoami-6.1.0
+  name: whoami-a-tests
+  namespace: repo1-whoami-a
+spec:
+  containers:
+    - image: ghcr.io/cowboysysop/pytest:1.2.0
+      imagePullPolicy: IfNotPresent
+      name: tests
+      volumeMounts:
+        - mountPath: /tests
+          name: tests
+          readOnly: true
+      workingDir: /tests
+  restartPolicy: Never
+  volumes:
+    - configMap:
+        name: whoami-a-tests
+      name: tests
